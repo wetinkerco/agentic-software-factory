@@ -1,0 +1,21 @@
+{
+  "id": "server-health-smoke",
+  "name": "Server builds, starts, and answers health probe",
+  "timeoutMs": 30000,
+  "setup": [
+    {
+      "background": true,
+      "command": "node apps/server/dist/index.js",
+      "readyUrl": "http://127.0.0.1:8787/health",
+      "waitMs": 10000
+    }
+  ],
+  "steps": [
+    {
+      "type": "http",
+      "url": "http://127.0.0.1:8787/health",
+      "expectStatus": 200,
+      "bodyIncludes": ["ok"]
+    }
+  ]
+}

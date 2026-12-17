@@ -1,0 +1,26 @@
+{
+  "name": "wetinker",
+  "description": "Agentic Software Factory: engineering personas, harness checks, scenario verification, and bounded loop tooling from WeTinker.",
+  "owner": {
+    "name": "WeTinker",
+    "url": "https://github.com/wetinkerco"
+  },
+  "plugins": [
+    {
+      "name": "agentic-software-factory",
+      "source": "./",
+      "description": "A planner, an implementer, and a reviewer paired with Harness Engineering gates, Pyramid Summaries, holdout scenario runners, and a Beads loop adapter.",
+      "version": "0.2.0",
+      "license": "MIT",
+      "keywords": [
+        "software-factory",
+        "harness-engineering",
+        "code-review",
+        "planning",
+        "spec-driven-development",
+        "personas",
+        "subagents"
+      ]
+    }
+  ]
+}

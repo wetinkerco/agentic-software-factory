@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "paths": {
+    "houseRules": "AGENTS.md",
+    "profile": ".agents/profile.md",
+    "architecture": "ARCHITECTURE.md",
+    "specsDir": "docs/specs",
+    "specIndex": "docs/specs/INDEX.md",
+    "reviewsDir": "docs/reviews",
+    "scenariosDir": "scenarios",
+    "telemetryDir": ".agents/telemetry"
+  },
+  "gates": {
+    "verify": [
+      "pnpm build",
+      "pnpm typecheck",
+      "pnpm test",
+      "node .agents/factory/harness-check.mjs"
+    ],
+    "smoke": "node .agents/factory/scenario-runner.mjs"
+  },
+  "checks": {
+    "requireArchitectureDoc": true,
+    "requireSpecIndex": true,
+    "specFrontmatter": {
+      "enabled": true,
+      "requiredFields": ["Date", "Status"],
+      "legacyAllowList": []
+    },
+    "reviewsMode": "warn",
+    "hazardRules": [],
+    "boundaryRules": [],
+    "projectCheckCommand": null
+  },
+  "tickets": {
+    "provider": "beads",
+    "prefix": "",
+    "branchTemplate": "{type}/{id}-{slug}"
+  }
+}

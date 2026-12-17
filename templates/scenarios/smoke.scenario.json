@@ -1,0 +1,14 @@
+{
+  "id": "smoke-health",
+  "name": "Service boots and responds cleanly",
+  "description": "Replace with your real build/boot smoke scenario.",
+  "timeoutMs": 30000,
+  "steps": [
+    {
+      "type": "command",
+      "command": "node -e \"console.log(JSON.stringify({ ok: true, note: 'replace with real smoke test' }))\"",
+      "expectExit": 0,
+      "expectJsonOk": true
+    }
+  ]
+}

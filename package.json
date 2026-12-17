@@ -1,0 +1,13 @@
+{
+  "name": "agentic-software-factory",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Portable Agentic Software Factory: personas, harness checks, pyramid summaries, holdout scenarios, and a bounded Beads loop adapter.",
+  "scripts": {
+    "test": "node --test factory/factory.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "paths": {
+    "houseRules": "AGENTS.md",
+    "profile": ".agents/profile.md",
+    "architecture": "ARCHITECTURE.md",
+    "specsDir": "docs/specs",
+    "specIndex": "docs/specs/INDEX.md",
+    "reviewsDir": "docs/reviews",
+    "scenariosDir": "scenarios",
+    "telemetryDir": ".agents/telemetry"
+  },
+  "gates": {
+    "verify": [
+      "pnpm build",
+      "pnpm typecheck",
+      "pnpm test",
+      "node .agents/factory/harness-check.mjs"
+    ],
+    "smoke": "node .agents/factory/scenario-runner.mjs"
+  },
+  "checks": {
+    "requireArchitectureDoc": true,
+    "requireSpecIndex": true,
+    "specFrontmatter": {
+      "enabled": true,
+      "requiredFields": ["Date", "Status"],
+      "legacyAllowList": []
+    },
+    "reviewsMode": "warn",
+    "hazardRules": [
+      {
+        "id": "no-nondeterminism-in-shared",
+        "description": "Shared deterministic simulation/rules must use seeded PRNG or passed worldTimeMs, never Math.random() or Date.now().",
+        "paths": ["packages/shared/src"],
+        "exclude": ["**/*.test.*", "**/*.spec.*"],
+        "forbidRegex": [
+          { "pattern": "\\bMath\\.random\\s*\\(", "message": "Use seeded PRNG instead of Math.random() in packages/shared" },
+          { "pattern": "\\bDate\\.now\\s*\\(", "message": "Pass worldTimeMs/tick instead of calling Date.now() in packages/shared" }
+        ]
+      }
+    ],
+    "boundaryRules": [
+      {
+        "id": "shared-must-stay-pure",
+        "description": "packages/shared cannot import from apps/*",
+        "from": ["packages/shared/src"],
+        "forbidImports": ["**/apps/**"]
+      },
+      {
+        "id": "client-cannot-import-server",
+        "description": "apps/client must communicate via shared contracts, never import apps/server directly",
+        "from": ["apps/client/src"],
+        "forbidImports": ["**/apps/server/**"]
+      }
+    ],
+    "projectCheckCommand": "node scripts/factory-check.mjs"
+  },
+  "tickets": {
+    "provider": "beads",
+    "prefix": "proj-",
+    "branchTemplate": "{type}/{id}-{slug}"
+  }
+}

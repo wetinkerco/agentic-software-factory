@@ -1,0 +1,28 @@
+{
+  "name": "agentic-software-factory",
+  "displayName": "Agentic Software Factory",
+  "version": "0.2.0",
+  "description": "Persona bookend workflow (Santiago, Jake, Holt) layered with Harness Engineering invariants, Pyramid Summaries, holdout scenarios, and a bounded Beads orchestrator.",
+  "author": {
+    "name": "WeTinker",
+    "url": "https://github.com/wetinkerco"
+  },
+  "homepage": "https://github.com/wetinkerco/agentic-software-factory",
+  "repository": "https://github.com/wetinkerco/agentic-software-factory",
+  "license": "MIT",
+  "keywords": [
+    "software-factory",
+    "harness-engineering",
+    "code-review",
+    "spec-driven-development",
+    "personas",
+    "beads"
+  ],
+  "agents": [
+    "./personas/reviewer.md",
+    "./personas/planner.md",
+    "./personas/implementer.md"
+  ],
+  "commands": "./commands/",
+  "skills": "./skills/"
+}
